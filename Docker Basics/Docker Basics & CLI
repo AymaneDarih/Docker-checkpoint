@@ -1,0 +1,9 @@
+1. docker pull nginx
+2. docker run -d --name nginxtest -p 8080:80 nginx
+3. docker exec -it nginxtest /bin/sh 
+cd /usr/share/nginx/html
+50x.html index.html
+4. it retains its configuration and data even after the container is stopped or removed. This allows you to preserve important information and settings across container lifecycles.
+5. docker stop nginxtest
+docker rm nginxtest
+docker rmi nginx

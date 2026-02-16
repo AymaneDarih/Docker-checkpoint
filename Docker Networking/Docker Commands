@@ -1,0 +1,13 @@
+# Create Custom Network
+docker network create internal-net
+
+# Create Containers
+docker run --name container1 --network internal-net nginx
+docker run --name container2 --network internal-net alpine
+
+docker exec -it container1 /bin/sh
+# Inside container1
+apt update 
+apt install -y iputils-ping
+ping container2
+curl container2
